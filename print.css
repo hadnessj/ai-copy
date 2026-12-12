@@ -1,0 +1,165 @@
+@page {
+  size: A4;
+  margin: 16mm 17mm;
+
+  @bottom-left {
+    content: "ИИ в учёбе";
+    font: 500 9pt "Onest", sans-serif;
+    color: #555d68;
+  }
+
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font: 500 9pt "IBM Plex Mono", monospace;
+    color: #555d68;
+  }
+}
+
+html, body {
+  overflow: visible;
+  background: white;
+  color: #17191c;
+  font-size: 10.5pt;
+  line-height: 1.45;
+}
+
+.site-header, .skip-link, .site-footer, .hero-actions, #catalog, .editor,
+.sheet-row svg, .example-link, .rule-side-icon {
+  display: none;
+}
+
+.print-only, .hero, .guide-grid, .section-head, .rule-row, .workflow-grid {
+  display: block;
+}
+
+.container, .section-inner, .hero-sheet {
+  padding: 0;
+  max-width: none;
+}
+
+.hero h1, .hero h1 em {
+  display: inline;
+  font-size: 28pt;
+}
+
+.lead, .section-sub, .band--ink .section-sub, p:not([class]), .hero h1 {
+  max-width: none;
+  color: inherit;
+}
+
+.lead, .section-sub {
+  margin: 3mm 0 5mm;
+  font-size: 11pt;
+}
+
+.sheet-head {
+  padding-block: 3mm;
+}
+
+.sheet-row {
+  padding-block: 2mm;
+  min-height: 0;
+  grid-template-columns: 2em 1fr 2em;
+}
+
+#guide, #workflow {
+  background: none;
+  color: inherit;
+  border: none;
+  margin-top: 8mm;
+}
+
+.section-head h2, #print-catalog h2 {
+  font-size: 20pt;
+  letter-spacing: -.03em;
+}
+
+.section-head {
+  margin-bottom: 4mm;
+}
+
+#guide-original {
+  padding: 3mm 5mm;
+  border: 1px solid #9da9b6;
+  overflow-wrap: anywhere;
+}
+
+.example-panel {
+  margin-top: 4mm;
+}
+
+.example-panel h3 {
+  padding-bottom: 2mm;
+}
+
+.example-body, .example-body > * + *, .example-body li + li {
+  margin-top: 1mm;
+}
+
+#print-catalog section, #before {
+  break-before: page;
+}
+
+#print-catalog h2 {
+  max-width: none;
+  padding-bottom: 6mm;
+  border-bottom: 2px solid #17191c;
+}
+
+#print-catalog article, .workflow-card, .rule-row {
+  break-inside: avoid;
+  padding-block: 5mm;
+  border-bottom: 1px solid #bcc4ce;
+}
+
+#print-catalog article {
+  font-size: 11pt;
+  line-height: 1.55;
+}
+
+#print-catalog section:not(:last-child) article {
+  padding-block: 7mm;
+}
+
+#print-catalog h3 {
+  color: #10448d;
+  font-size: 14pt;
+  max-width: none;
+}
+
+#print-catalog h4 {
+  margin: 3mm 0 1mm;
+  font: 600 11pt var(--font-display);
+}
+
+.detail-materials {
+  font-size: 10pt;
+  margin: 1mm 0 2mm;
+}
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 7mm;
+}
+
+.rule-row, .workflow-card {
+  padding-block: 3mm;
+}
+
+.rule-title, .workflow-card h3 {
+  font-size: 12pt;
+  margin-bottom: 1.5mm;
+}
+
+.workflow-card {
+  border-top: 0;
+}
+
+.workflow-list {
+  gap: 2mm;
+}
+
+.workflow-note {
+  margin-top: 3mm;
+}

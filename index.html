@@ -8,75 +8,182 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Onest:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=17">
-  <script src="./app.js?v=17" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=19">
+  <link rel="stylesheet" href="./print.css?v=19" media="print">
+  <script src="./app.js?v=19" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
 
   <header class="site-header">
     <div class="container header-bar">
-      <a class="wordmark" href="#top">ИИ в учёбе</a>
-      <nav class="site-nav" aria-label="Навигация по памятке">
-        <a href="#before">Перед началом</a>
+      <a class="wordmark" href="#top">
+        <svg width="30" height="28" viewBox="0 0 30 28" aria-hidden="true" fill="currentColor">
+          <path d="M1 4c5 0 9 1.1 13 3.8V25C10 22.4 6 21 1 21zM29 4c-5 0-9 1.1-13 3.8V25c4-2.6 8-4 13-4z"/>
+          <path d="M7 1c3 0 5 1 7 3v2L7 3zm16 0c-3 0-5 1-7 3v2l7-3z"/>
+        </svg>
+        ИИ в учёбе
+      </a>
+      <nav class="site-nav" id="navigation" aria-label="Навигация по памятке">
+        <a href="#catalog">Каталог</a>
         <a href="#guide">Путеводитель</a>
+        <a href="#before">Перед началом</a>
         <a href="#workflow">Сверка</a>
+        <button type="button" class="text-btn print-btn" data-print-pdf><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Сохранить в PDF</button>
       </nav>
-      <div class="header-actions">
-        <button type="button" class="btn nav-cta" data-print-pdf>Сохранить в PDF</button>
-        <a class="btn btn--primary nav-cta" href="#catalog">Выбрать промпт</a>
-      </div>
+      <a class="btn mobile-cta" href="#catalog">К промптам</a>
+      <button type="button" class="menu-btn" aria-controls="navigation" aria-expanded="false" aria-label="Меню">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
     </div>
   </header>
+
+  <template id="editor-template">
+    <div class="editor-tools">
+      <span class="progress" role="status"></span>
+      <button type="button" class="text-btn edit-btn" aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 20l5-1L21 7a2.83 2.83 0 0 0-4-4L5 15Z"/></svg>
+        <span>Редактировать весь текст</span>
+      </button>
+    </div>
+    <div class="prompt-body"></div>
+    <div class="panel-actions">
+      <button type="button" class="btn copy-btn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="1.5"/><path d="M15 5V3H4v13h1"/></svg> <span>Скопировать промпт</span></button>
+      <button type="button" class="text-btn reset-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg> Сбросить</button>
+      <span class="status-line" role="status"></span>
+    </div>
+  </template>
 
   <main id="main">
     <section id="top" class="hero container">
       <div class="hero-copy">
-        <h1>ИИ как помощник в учёбе</h1>
-        <p class="lead">13 промптов для подготовки к семинарам, разбора сложных тем, проверки своих ответов и устной тренировки без готовых шпаргалок.</p>
+        <h1>ИИ как помощник <em>в учёбе</em></h1>
+        <p class="lead">13 промптов, чтобы разобраться в теме, подготовиться к семинару и проверить свой ответ.</p>
         <div class="hero-actions">
-          <a class="btn btn--primary" href="#catalog">Открыть промпты</a>
-          <a class="btn" href="#guide">Промпт-путеводитель</a>
+          <a class="btn" href="#catalog">Выбрать промпт <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+          <a class="text-btn" href="#guide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"/></svg> Помочь с выбором</a>
         </div>
       </div>
 
       <aside class="hero-sheet sheet" aria-label="Оглавление разделов памятки">
         <div class="sheet-head">
-          <span class="sheet-title">Оглавление памятки</span>
-          <span class="sheet-total num">13</span>
+          <span class="sheet-title">Разделы памятки</span>
+          <span class="sheet-total">13 промптов</span>
         </div>
         <ol class="sheet-list">
           <li>
-            <a class="sheet-row" href="#catalog" data-chapter-jump="1">
+            <a class="sheet-row" href="#chapter-1" data-chapter-jump="1">
               <span class="sheet-code num">01</span>
               <span class="sheet-name">Подготовка к семинару</span>
               <span class="sheet-count num">3</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
             </a>
           </li>
           <li>
-            <a class="sheet-row" href="#catalog" data-chapter-jump="2">
+            <a class="sheet-row" href="#chapter-2" data-chapter-jump="2">
               <span class="sheet-code num">02</span>
               <span class="sheet-name">Разобраться в сложной теме</span>
               <span class="sheet-count num">3</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
             </a>
           </li>
           <li>
-            <a class="sheet-row" href="#catalog" data-chapter-jump="3">
+            <a class="sheet-row" href="#chapter-3" data-chapter-jump="3">
               <span class="sheet-code num">03</span>
               <span class="sheet-name">Проверить свой ответ</span>
               <span class="sheet-count num">3</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
             </a>
           </li>
           <li>
-            <a class="sheet-row" href="#catalog" data-chapter-jump="4">
+            <a class="sheet-row" href="#chapter-4" data-chapter-jump="4">
               <span class="sheet-code num">04</span>
               <span class="sheet-name">Потренироваться перед занятием</span>
-              <span class="sheet-count num">4</span>
+              <span class="sheet-count num" title="В задаче 4.3 два варианта">4</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
             </a>
           </li>
         </ol>
-        <p class="sheet-foot">Нажмите на раздел, чтобы открыть нужные шаблоны.</p>
       </aside>
+    </section>
+
+    <section id="catalog" class="container" aria-labelledby="catalog-title">
+      <div class="section-head">
+        <h2 id="catalog-title">Каталог промптов</h2>
+        <div class="material-filters" role="group" aria-label="Фильтр по материалам">
+          <span>Материалы</span>
+          <button type="button" class="filter-btn" data-filter="all">Все</button>
+          <button type="button" class="filter-btn" data-filter="photo">Фото</button>
+          <button type="button" class="filter-btn" data-filter="book">Учебник</button>
+          <button type="button" class="filter-btn" data-filter="doc">Текст</button>
+        </div>
+      </div>
+
+      <div class="catalog-sheet">
+        <div class="chapter-tabs" role="tablist" aria-label="Разделы памятки">
+          <button type="button" role="tab" aria-controls="catalog-panel" class="chapter-tab" id="ch-tab-1" aria-selected="true" data-chapter="1">
+            <span class="num">01</span> Подготовка к семинару
+          </button>
+          <button type="button" role="tab" aria-controls="catalog-panel" class="chapter-tab" id="ch-tab-2" aria-selected="false" data-chapter="2" tabindex="-1">
+            <span class="num">02</span> Сложная тема
+          </button>
+          <button type="button" role="tab" aria-controls="catalog-panel" class="chapter-tab" id="ch-tab-3" aria-selected="false" data-chapter="3" tabindex="-1">
+            <span class="num">03</span> Проверка ответа
+          </button>
+          <button type="button" role="tab" aria-controls="catalog-panel" class="chapter-tab" id="ch-tab-4" aria-selected="false" data-chapter="4" tabindex="-1">
+            <span class="num">04</span> Тренировка
+          </button>
+        </div>
+
+        <div class="catalog-workbench" role="tabpanel" id="catalog-panel" aria-labelledby="ch-tab-1">
+          <div class="subprompt-list" id="subprompt-list" role="group" aria-label="Задачи раздела"></div>
+          <article class="prompt-detail" id="prompt-detail" aria-labelledby="detail-title">
+            <div class="detail-top">
+              <h3 id="detail-title"></h3>
+              <button type="button" class="text-btn share-btn" title="Скопировать ссылку на исходный шаблон">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 15 6-6m-4-2 2-2a4.25 4.25 0 1 1 6 6l-3 3m-3 3-2 2a4.25 4.25 0 0 1-6-6l3-3"/></svg> <span class="share-label">Скопировать ссылку</span>
+                <span role="status"></span>
+              </button>
+            </div>
+            <p class="detail-materials" id="detail-materials"></p>
+            <div class="mode-switch" role="group" aria-label="Способ ответа" hidden>
+              <button type="button" class="filter-btn" data-voice-mode="voice">С голосовым вводом</button>
+              <button type="button" class="filter-btn" data-voice-mode="silent">Без голосового ввода</button>
+            </div>
+            <div class="editor" id="catalog-editor"></div>
+            <details class="detail-example">
+              <summary>Возможный ответ ИИ</summary>
+              <div class="example-body" id="detail-example-text"></div>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide" class="band--ink">
+      <div class="container section-inner">
+        <div class="section-head">
+          <h2>Промпт-путеводитель</h2>
+          <p class="section-sub">Не знаете, с чего начать? Заполните поля и отправьте текст в чат. ИИ подскажет, какой промпт выбрать.</p>
+        </div>
+        <div class="guide-grid">
+          <div class="editor" id="guide-editor"></div>
+          <p class="print-only" id="guide-original">Выбери один промпт из памятки (https://hadnessj.github.io/ai/prompts.md). Задача: [что хочу сделать]. Предмет и тема: [предмет, тема]. К занятию нужно: [результат]. Материалы: [тема, текст вопроса, фото задания, конспект, глава или учебник]. Черновик: [есть или нет]. Время: [минуты]. Если данных для выбора не хватает, задай один уточняющий вопрос и дождись ответа. Иначе назови номер и точное название подситуации. Одним предложением объясни выбор, затем перечисли поля и вложения. Учебное задание пока не выполняй.</p>
+          <aside class="example-panel" aria-label="Пример ответа ИИ на путеводитель">
+            <h3>Возможный ответ ИИ</h3>
+            <div class="example-body">
+              <p>Подойдёт <strong>1.2 «Разобрать список вопросов с фото»</strong>.</p>
+              <p>У тебя есть снимок, и сначала нужно понять, о чём спрашивает преподаватель.</p>
+              <ul>
+                <li>Прикрепи фото</li>
+                <li>Укажи предмет и номера вопросов</li>
+                <li>Для всего листа напиши «все читаемые»</li>
+              </ul>
+            </div>
+            <a class="example-link" href="#prompt-1.2">Открыть промпт 1.2 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          </aside>
+        </div>
+      </div>
     </section>
 
     <section id="before" class="container section-inner">
@@ -103,7 +210,7 @@
         <article class="rule-row rule-row--right">
           <div class="rule-body">
             <h3 class="rule-title">Используйте передовые модели</h3>
-            <p>Шаблоны проверены в ChatGPT и рассчитаны на продвинутые модели. В GigaChat или Алисе качество ответов может быть ниже; перед отправкой фото или учебника проверьте, читает ли модель файл.</p>
+            <p>Шаблоны проверены в ChatGPT и рассчитаны на продвинутые модели. В GigaChat или Алисе качество ответов может быть ниже. Перед отправкой фото или учебника проверьте, читает ли модель файл.</p>
           </div>
           <span class="rule-side-icon rule-side-icon--ai" aria-hidden="true">
             <span class="ai-logo ai-logo--chatgpt"></span>
@@ -142,140 +249,6 @@
       </div>
     </section>
 
-    <section id="guide" class="band--ink">
-      <div class="container section-inner">
-        <div class="section-head">
-          <h2>С чего начать: промпт-путеводитель</h2>
-          <p class="section-sub">Скопируйте путеводитель в чат и подставьте свои данные вместо текста в квадратных скобках, если не знаете, какой шаблон выбрать.</p>
-        </div>
-
-        <div class="guide-grid">
-          <div class="prompt-panel">
-            <div class="panel-header">
-              <h3>Промпт-путеводитель</h3>
-              <span class="panel-note">Можно редактировать прямо в поле</span>
-            </div>
-
-            <div class="prompt-body" id="guide-prompt-text" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Текст промпта-путеводителя">Выбери один промпт из памятки (https://hadnessj.github.io/ai/prompts.md). Задача: [что хочу сделать]. Предмет и тема: [предмет, тема]. К занятию нужно: [результат]. Материалы: [тема, текст вопроса, фото задания, конспект, глава или учебник]. Черновик: [есть или нет]. Время: [минуты]. Если данных для выбора не хватает, задай один уточняющий вопрос и дождись ответа. Иначе назови номер и точное название подситуации. Одним предложением объясни выбор, затем перечисли поля и вложения. Учебное задание пока не выполняй.</div>
-
-            <div class="panel-actions">
-              <button type="button" class="btn btn--primary" id="copy-guide-btn">Скопировать путеводитель</button>
-              <button type="button" class="btn" id="reset-guide-btn">Сбросить</button>
-              <span class="status-line" id="guide-status" role="status" aria-live="polite"></span>
-            </div>
-          </div>
-
-          <aside class="example-panel" aria-label="Пример ответа ИИ на путеводитель">
-            <h3>Возможный ответ ИИ</h3>
-            <div class="chat-reply">
-              <div class="chat-bubble chat-bubble--dark example-body">
-                <p>Подойдёт <strong>1.2 «Разобрать список вопросов с фото»</strong>.</p>
-                <p>У тебя есть снимок, и сначала нужно понять, о чём спрашивает преподаватель.</p>
-                <ul>
-                  <li>Прикрепи фото</li>
-                  <li>Укажи предмет и номера вопросов</li>
-                  <li>Для всего листа напиши «все читаемые»</li>
-                </ul>
-              </div>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section id="catalog" class="container section-inner">
-      <div class="section-head">
-        <h2>Каталог промптов</h2>
-        <p class="section-sub">Выберите раздел, отфильтруйте по материалам и скопируйте готовый шаблон в чат.</p>
-      </div>
-
-      <div class="catalog-sheet sheet">
-        <div class="catalog-toolbar">
-          <div class="chapter-tabs" role="tablist" aria-label="Разделы памятки">
-            <button type="button" role="tab" class="chapter-tab" id="ch-tab-1" aria-selected="true" data-chapter="1">
-              <span class="num">01</span> Подготовка к семинару
-            </button>
-            <button type="button" role="tab" class="chapter-tab" id="ch-tab-2" aria-selected="false" data-chapter="2" tabindex="-1">
-              <span class="num">02</span> Сложная тема
-            </button>
-            <button type="button" role="tab" class="chapter-tab" id="ch-tab-3" aria-selected="false" data-chapter="3" tabindex="-1">
-              <span class="num">03</span> Проверка ответа
-            </button>
-            <button type="button" role="tab" class="chapter-tab" id="ch-tab-4" aria-selected="false" data-chapter="4" tabindex="-1">
-              <span class="num">04</span> Тренировка
-            </button>
-          </div>
-
-          <div class="material-filters" role="group" aria-label="Фильтр по вложениям">
-            <button type="button" class="filter-btn is-active" data-filter="all">Все</button>
-            <button type="button" class="filter-btn" data-filter="photo">Фото</button>
-            <button type="button" class="filter-btn" data-filter="book">Учебник</button>
-            <button type="button" class="filter-btn" data-filter="doc">Текст</button>
-          </div>
-        </div>
-
-        <div class="catalog-workbench">
-          <div class="subprompt-list" id="subprompt-list" aria-label="Подситуации выбранного раздела">
-            <button type="button" class="subprompt-btn is-active" data-prompt-id="1.1">
-              <span class="subprompt-code num">1.1</span>
-              <span class="subprompt-name">Составить план подготовки</span>
-            </button>
-            <button type="button" class="subprompt-btn" data-prompt-id="1.2">
-              <span class="subprompt-code num">1.2</span>
-              <span class="subprompt-name">Разобрать список вопросов с фото</span>
-              <span class="subprompt-tags">Фото</span>
-            </button>
-            <button type="button" class="subprompt-btn" data-prompt-id="1.3">
-              <span class="subprompt-code num">1.3</span>
-              <span class="subprompt-name">Построить короткий устный ответ</span>
-              <span class="subprompt-tags">Текст</span>
-            </button>
-          </div>
-
-          <article class="prompt-detail" id="prompt-detail" aria-live="polite">
-            <div class="detail-top">
-              <div>
-                <h3 id="detail-title">1.1 Составить план подготовки</h3>
-                <p class="detail-materials" id="detail-materials">Материалы: тема, время и список вопросов</p>
-              </div>
-              <div class="mode-switch" id="voice-mode-switch" hidden>
-                <button type="button" class="filter-btn is-active" data-voice-mode="voice">С голосовым вводом</button>
-                <button type="button" class="filter-btn" data-voice-mode="silent">Без голосового ввода</button>
-              </div>
-            </div>
-
-            <div class="detail-prompt-wrap">
-              <p class="field-caption">Промпт (можно редактировать прямо здесь)</p>
-              <div class="prompt-body" id="detail-prompt-text" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Текст выбранного промпта">Готовлюсь к семинару по [дисциплина]. Время: [время в минутах]. Тема: [тема]. Вопросы преподавателя: [список или «пока нет»]. Обязательное чтение: [список или «не задано»]. Дай план из 3–4 шагов. Для каждого укажи время и что записать на бумаге или в конспекте. Уложись в общий лимит. Сохрани порядок и номера вопросов. Если время позволяет, оставь не менее 5 минут на устный ответ без чата. Если вопросов нет, пометь план как предварительный.</div>
-            </div>
-
-            <div class="panel-actions">
-              <button type="button" class="btn btn--primary" id="copy-catalog-btn">Скопировать промпт</button>
-              <button type="button" class="btn" id="reset-catalog-btn">Сбросить</button>
-              <span class="edit-hint">правки сохраняются при переключении</span>
-              <span class="status-line" id="catalog-status" role="status" aria-live="polite"></span>
-            </div>
-
-            <div class="detail-example">
-              <p class="field-caption">Возможный ответ ИИ</p>
-              <div class="chat-reply">
-                <div class="chat-bubble example-body" id="detail-example-text">
-                  <p>Вот как за 30 минут подготовиться по теме «Федерализм»:</p>
-                  <ol>
-                    <li><strong>Первые 5 минут:</strong> выпиши понятия «федерация» и «субъект федерации».</li>
-                    <li><strong>Следующие 10 минут:</strong> составь по заданному чтению схему полномочий.</li>
-                    <li><strong>Ещё 10 минут:</strong> набросай тезисы к вопросам 1 и 2.</li>
-                    <li><strong>Последние 5 минут:</strong> оставь на устный ответ на вопрос 2.</li>
-                  </ol>
-                  <p>Отметь, где пришлось подглядывать.</p>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <section id="workflow" class="well">
       <div class="container section-inner">
         <div class="section-head">
@@ -305,6 +278,7 @@
         </div>
       </div>
     </section>
+    <section class="print-only" id="print-catalog" aria-label="Все шаблоны для печати"></section>
   </main>
 
   <footer class="site-footer container">
@@ -325,7 +299,7 @@
         <p class="footer-heading">Связь и печать</p>
         <ul class="footer-links">
           <li>Telegram: <a href="https://t.me/hadnessss" target="_blank" rel="noopener noreferrer">@hadnessss</a></li>
-          <li><button type="button" class="btn footer-print" data-print-pdf>Сохранить в PDF</button></li>
+          <li><button type="button" class="text-btn footer-print" data-print-pdf><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Сохранить в PDF</button></li>
         </ul>
       </div>
     </div>
